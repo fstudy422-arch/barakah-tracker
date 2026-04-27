@@ -1,0 +1,175 @@
+/* Replace FULL static/style.css with this code */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+}
+
+.container {
+    width: 800px;
+    margin: 40px auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1f3b57;
+    margin-bottom: 20px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.logout {
+    text-decoration: none;
+    font-weight: bold;
+    color: red;
+}
+
+.dark-btn {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.stats-box {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+}
+
+.stat-card h3 {
+    margin: 0;
+    color: #1f3b57;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #2ecc71;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+select,
+button {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.progress-box {
+    background: white;
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #2ecc71;
+}
+
+.task-card {
+    background: white;
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-actions a {
+    display: block;
+    margin: 8px 0;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.task-actions a:first-child {
+    color: green;
+}
+
+.task-actions a:last-child {
+    color: red;
+}
+
+/* DARK MODE */
+
+.dark-mode {
+    background: #121212;
+    color: white;
+}
+
+.dark-mode h1,
+.dark-mode h3,
+.dark-mode p {
+    color: white;
+}
+
+.dark-mode .stat-card,
+.dark-mode form,
+.dark-mode .progress-box,
+.dark-mode .task-card {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background: #2c2c2c;
+    color: white;
+    border: 1px solid #444;
+}
+
+.dark-mode .progress-bar {
+    background: #333;
+}

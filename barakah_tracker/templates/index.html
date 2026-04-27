@@ -1,0 +1,187 @@
+<!-- Replace FULL templates/index.html with this code -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barakah Tracker Pro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Barakah Tracker Pro 🚀</h1>
+
+    <div class="top-bar">
+        <a href="/logout" class="logout">Logout</a>
+        <button onclick="toggleDarkMode()" class="dark-btn">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+    <!-- Email Reminder Section -->
+    <div class="progress-box">
+        <h3>Email Reminder System 📧</h3>
+
+        <form action="/save_email" method="POST">
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter your email address"
+                value="{{ email if email else '' }}"
+                required
+            >
+            <button type="submit">Save Email</button>
+        </form>
+
+        <p>
+            Your saved email:
+            <strong>{{ email if email else "No email saved yet" }}</strong>
+        </p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-box">
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <p>{{ total_tasks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <p>{{ completed_tasks }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p>{{ pending_tasks }}</p>
+        </div>
+    </div>
+
+    <!-- Task Form -->
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task" required>
+
+        <select name="priority" required>
+            <option value="">Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <input type="date" name="due_date" required>
+
+        <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Progress -->
+    <div class="progress-box">
+        <h3>Progress Dashboard</h3>
+
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress }}%;"></div>
+        </div>
+
+        <p>{{ progress }}% Completed</p>
+    </div>
+
+    <!-- Notes -->
+    <div class="progress-box">
+        <h3>Personal Notes 📝</h3>
+
+        <form action="/add_note" method="POST">
+            <input
+                type="text"
+                name="content"
+                placeholder="Write your note here..."
+                required
+            >
+            <button type="submit">Save Note</button>
+        </form>
+
+        {% for note in notes %}
+        <div class="task-card">
+            <div class="task-left">
+                <p>{{ note["content"] }}</p>
+            </div>
+
+            <div class="task-actions">
+                <a href="/delete_note/{{ note['id'] }}">
+                    ❌ Delete
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Habit Tracker -->
+    <div class="progress-box">
+        <h3>Habit Tracker 🔥</h3>
+
+        <form action="/add_habit" method="POST">
+            <input
+                type="text"
+                name="habit"
+                placeholder="Add daily habit..."
+                required
+            >
+            <button type="submit">Add Habit</button>
+        </form>
+
+        {% for habit in habits %}
+        <div class="task-card">
+            <div class="task-left">
+                <h3>{{ habit["name"] }}</h3>
+
+                {% if habit["done"] == 1 %}
+                    <p>Status: Completed ✅</p>
+                {% else %}
+                    <p>Status: Pending ⏳</p>
+                {% endif %}
+            </div>
+
+            <div class="task-actions">
+                <a href="/complete_habit/{{ habit['id'] }}">
+                    ✔ Complete
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Tasks -->
+    {% for task in tasks %}
+    <div class="task-card">
+
+        <div class="task-left">
+            <h3>{{ task["name"] }}</h3>
+            <p><strong>Priority:</strong> {{ task["priority"] }}</p>
+            <p><strong>Due Date:</strong> {{ task["due_date"] }}</p>
+
+            {% if task["done"] == 1 %}
+                <p><strong>Status:</strong> Completed ✅</p>
+            {% else %}
+                <p><strong>Status:</strong> Pending ⏳</p>
+            {% endif %}
+        </div>
+
+        <div class="task-actions">
+            <a href="/complete/{{ task['id'] }}">✔ Complete</a>
+            <a href="/delete/{{ task['id'] }}">❌ Delete</a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<script>
+function toggleDarkMode() {
+    document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>
